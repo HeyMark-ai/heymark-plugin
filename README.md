@@ -31,7 +31,7 @@ Public actions, such as replying to a comment or a direct message, hiding a comm
 
 - Privacy policy: https://heymark.ai/privacy-policy/
 - Terms of service: https://heymark.ai/terms-of-service/
-- Support: soporte@heymark.ai
+- Support: mark@heymark.ai
 
 ## Repository layout
 
