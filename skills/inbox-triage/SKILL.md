@@ -25,7 +25,7 @@ Find what needs a human answer, rank it, draft replies in the brand voice, and s
 6. Present one ranked list: urgent (complaints, escalations, purchase intent), needs a reply, spam or abuse, and no action. Include a short draft reply for each item that needs one. Before showing the list, reread each draft and remove any promise the user has not confirmed.
 7. Let the user edit or approve each draft.
 8. To send an approved reply, call `reply_to_conversation` (direct message) or `reply_to_comment` (public comment) without `confirm_token`. Show the returned preview. Call again with identical arguments plus the `confirm_token` only after the user approves that exact preview.
-9. For spam the user wants hidden, use `set_comment_hidden` with the same preview and approval flow. Prefer hiding over deleting.
+9. For spam the user wants hidden, ask the user first, then call `set_comment_hidden`. It hides the comment on the first call, and `hidden: false` shows it again. Prefer hiding over deleting.
 10. After replying, offer to mark handled conversations read with `mark_conversation_read`.
 
 ## Important

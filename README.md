@@ -27,7 +27,7 @@ The plugin contains only instructions (Markdown) and configuration (JSON). It ru
 
 It connects to one server, `https://mcp.heymark.ai`, operated by HeyMark Inc. Through that server your assistant reads and changes the HeyMark brands your account can access: brand profile, posts and drafts, scheduled publications, inbox messages, comments and analytics. What you type in the conversation is processed by your AI assistant's provider; HeyMark receives only the tool calls the assistant makes.
 
-Public actions, such as replying to a comment or a direct message, hiding a comment, publishing or deleting, show a preview first and run only after you approve it.
+Replying to a comment or a direct message and deleting show a preview first and run only after you approve it. Actions you can undo, such as hiding a comment or scheduling and publishing a post, run when you approve the tool call in your client.
 
 - Privacy policy: https://heymark.ai/privacy-policy/
 - Terms of service: https://heymark.ai/terms-of-service/
