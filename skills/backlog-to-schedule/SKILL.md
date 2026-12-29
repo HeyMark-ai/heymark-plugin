@@ -18,7 +18,7 @@ Review pending ideas and drafts, close the gaps that block scheduling, agree on 
 
 1. Call `list_brands`. If the account has several brands and the user did not name one, ask which brand. Use that `brand_id` in every later call.
 2. Call `get_brand_context` for the brand time zone and connected accounts.
-3. Call `list_posts` with `status: "all"` and follow `nextCursor` while `hasMore` is true. Keep the ideas, drafts and failed posts. Note what is already scheduled so new dates do not collide.
+3. Call `list_posts` twice, following `nextCursor` while `hasMore` is true. For the candidates, `where` asks for `status` `is` `draft` or `failed`; ideas are drafts. For the dates already taken, it asks for `status` `is` `scheduled` and a `date` `at_least` today, so new dates do not collide. To propose times from results, ask for the median `views` of published posts by `weekday` or by `hour`.
 4. For each candidate, call `get_post_context` with `sections: ["caption", "media", "settings"]` and classify it:
    - ready: has a destination, publishable content and a connected account;
    - missing caption or destination;
