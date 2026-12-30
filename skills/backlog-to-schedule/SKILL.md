@@ -18,12 +18,12 @@ Review pending ideas and drafts, close the gaps that block scheduling, agree on 
 
 1. Call `list_brands`. If the account has several brands and the user did not name one, ask which brand. Use that `brand_id` in every later call.
 2. Call `get_brand_context` for the brand time zone and connected accounts.
-3. Call `list_posts` with `status: "all"` and follow `nextCursor` while `hasMore` is true. Keep the ideas, drafts and failed posts. Note what is already scheduled so new dates do not collide.
+3. Call `list_posts` twice, following `nextCursor` while `hasMore` is true. For the candidates, `where` asks for `status` `is` `draft` or `failed`; ideas are drafts. For the dates already taken, it asks for `status` `is` `scheduled` and a `date` `at_least` today, so new dates do not collide. To propose times from results, ask for the median `views` of published posts by `weekday` or by `hour`.
 4. For each candidate, call `get_post_context` with `sections: ["caption", "media", "settings"]` and classify it:
    - ready: has a destination, publishable content and a connected account;
    - missing caption or destination;
    - missing media. Most destinations need media; LinkedIn and Facebook text posts can use a caption alone.
-5. Propose a schedule table: post, platform and format, proposed date and time in the brand time zone, and status. Spread posts across days unless the user gives a cadence.
+5. Propose a schedule table: post, platform and format, proposed date and time in the brand time zone, and status. Spread posts across days unless the user gives a cadence. Before showing the table, work out the weekday of `user_today` from `list_brands`, count forward from it to each proposed date, and fix any weekday that does not match its date.
 6. Ask the user to approve the dates and any caption you propose. Do not write anything before this approval.
 7. Fill approved gaps with `update_post` (caption, destination). For media, use `prepare_post_media_upload` and `attach_post_media` when you can read the file, or `open_post_media_manager` so the user picks files.
 8. Call `schedule_post` with the `post_id` and an ISO 8601 `scheduled_at` in the future for each approved, ready post.
