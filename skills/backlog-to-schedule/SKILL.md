@@ -23,7 +23,7 @@ Review pending ideas and drafts, close the gaps that block scheduling, agree on 
    - ready: has a destination, publishable content and a connected account;
    - missing caption or destination;
    - missing media. Most destinations need media; LinkedIn and Facebook text posts can use a caption alone.
-5. Propose a schedule table: post, platform and format, proposed date and time in the brand time zone, and status. Spread posts across days unless the user gives a cadence.
+5. Propose a schedule table: post, platform and format, proposed date and time in the brand time zone, and status. Spread posts across days unless the user gives a cadence. Before showing the table, work out the weekday of `user_today` from `list_brands`, count forward from it to each proposed date, and fix any weekday that does not match its date.
 6. Ask the user to approve the dates and any caption you propose. Do not write anything before this approval.
 7. Fill approved gaps with `update_post` (caption, destination). For media, use `prepare_post_media_upload` and `attach_post_media` when you can read the file, or `open_post_media_manager` so the user picks files.
 8. Call `schedule_post` with the `post_id` and an ISO 8601 `scheduled_at` in the future for each approved, ready post.
